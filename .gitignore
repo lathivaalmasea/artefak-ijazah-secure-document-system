@@ -1,0 +1,62 @@
+# Artefak Ijazah: private local runtime and authentication data
+/Hasil/
+**/Hasil/
+*.dpapi
+*.artefak
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+*.secret
+*.bak
+*.tmp
+*.lock
+*.log
+*.env
+.env.*
+!.env.example
+
+# Enrollment/credential artifacts and files generated during recovery or testing
+administrator.json
+dongle.json
+passkey.json
+passkey.db
+blockchain.json
+**/Cadangan/
+**/Pengujian/
+**/Autentikasi/
+**/File\ Didekripsi/
+**/File\ Terenkripsi/
+
+# Never upload real academic documents or their encrypted results by mistake
+*.pdf
+*.docx
+*.doc
+*.xls
+*.xlsx
+
+# Python / IDE / operating system
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Font software is obtained locally from the credited upstream source
+/assets/fonts/*.ttf
