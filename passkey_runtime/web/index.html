@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uji Passkey iPhone</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <p class="eyebrow">PROTOTIPE TERPISAH</p>
+      <h1>Uji Passkey iPhone</h1>
+      <p class="intro">Daftarkan dan uji Passkey melalui browser Windows.</p>
+      <dl class="summary">
+        <div><dt>Origin</dt><dd id="origin">Memeriksa…</dd></div>
+        <div><dt>RP ID</dt><dd id="rpId">Memeriksa…</dd></div>
+        <div><dt>Passkey</dt><dd id="registration">Memeriksa…</dd></div>
+      </dl>
+      <div class="actions">
+        <button id="register" disabled>Daftarkan Passkey</button>
+        <button id="authenticate" disabled>Autentikasi Passkey</button>
+      </div>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true">
+        <h2 id="resultTitle">Memeriksa Browser</h2>
+        <p id="resultMessage">Dukungan WebAuthn dan server lokal sedang diperiksa.</p>
+      </section>
+      <div class="help">
+        <h2>Cara menggunakan iPhone</h2>
+        <ol>
+          <li>Aktifkan Bluetooth di laptop dan iPhone, lalu dekatkan keduanya.</li>
+          <li>Tekan Daftarkan Passkey dan pilih iPhone atau perangkat lain di dialog browser.</li>
+          <li>Pindai QR dari browser menggunakan kamera iPhone, lalu ikuti instruksinya.</li>
+          <li>Setelah terdaftar, uji tombol Autentikasi Passkey.</li>
+        </ol>
+        <p>QR hanya muncul jika browser dan perangkat mendukung alurnya. Passkey tidak membuktikan penggunaan Face ID secara eksklusif; iPhone dapat mengizinkan kode sandi.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
