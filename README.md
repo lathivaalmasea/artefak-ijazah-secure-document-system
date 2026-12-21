@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![PySide6](https://img.shields.io/badge/GUI-PySide6-41CD52) ![Platform](https://img.shields.io/badge/Platform-Windows%2064--bit-0078D4) ![Type](https://img.shields.io/badge/Project-Academic%20Portfolio-3A5473)
 
-> **Status:** implementasi proyek akademik. Fitur keamanan ini ditujukan untuk pembelajaran dan demonstrasi, **belum diaudit untuk penggunaan produksi**. Pengujian pada komputer Windows tetap diperlukan.
+> **Status:** implementasi proyek akademik. Fitur keamanan ini ditujukan untuk pembelajaran dan demonstrasi, **belum diaudit untuk penggunaan produksi**.
 
 ## Tampilan aplikasi
 
@@ -25,7 +25,7 @@
 
 </details>
 
-*Gambar berasal dari dokumentasi pengembangan. Isi contoh pesan dan identitas dokumen tertentu disamarkan untuk publikasi; screenshot bukan hasil pengujian otomatis.*
+*Catatan: Data identitas dan dokumen tertentu pada tangkapan layar telah disamarkan demi privasi.*
 
 ## Fitur utama
 
@@ -45,14 +45,14 @@
 
 **Python 3.13**, **PySide6/Qt**, `cryptography`, `pypdf`, **Pillow**, `python-fido2`, **SQLite**, **WebAuthn**, **Windows DPAPI**, dan HTTP lokal pada `localhost:8766` untuk alur Passkey.
 
-Dependensi dan versi persis tersedia pada [`requirements.txt`](requirements.txt). Sumber komponen pihak ketiga dicantumkan sesuai lisensinya.
+Dependensi dan versi persis tersedia pada [`requirements.txt`](requirements.txt).
 
 ## Cara menjalankan (Windows)
 
 **Kebutuhan:** Windows 64-bit, Python 3.13 x64, koneksi internet saat pemasangan awal, flashdisk USB pribadi, browser yang mendukung WebAuthn/Passkey, dan perangkat Passkey yang kompatibel.
 
 1. Unduh repository (menu **Code → Download ZIP**) lalu ekstrak ke folder lokal yang dapat ditulis, atau clone menggunakan Git.
-2. Jalankan `setup.cmd` untuk menyiapkan `.venv`, memasang dependensi, dan mengunduh font Poppins dari sumber resmi. Jika pengunduhan font gagal, salin `Poppins-Regular.ttf`, `Poppins-Medium.ttf`, `Poppins-SemiBold.ttf`, dan `Poppins-Bold.ttf` dari paket proyek asli ke `assets/fonts/`, lalu jalankan kembali `setup.cmd`.
+2. Jalankan `setup.cmd` untuk menyiapkan `.venv`, memasang dependensi, dan mengunduh font Poppins dari sumber resmi. Jika pengunduhan font gagal, salin `Poppins-Regular.ttf`, `Poppins-Medium.ttf`, `Poppins-SemiBold.ttf`, dan `Poppins-Bold.ttf` secara manual ke `assets/fonts/`, lalu jalankan kembali `setup.cmd`.
 3. Jalankan `jalankan.cmd`.
 4. Pada profil Windows baru, hubungkan USB yang ingin didaftarkan dan ikuti langkah pendaftaran dongle serta password Administrator.
 5. Gunakan tombol verifikasi Passkey/iPhone untuk mendaftarkan lalu mengautentikasi kredensial dari browser dan perangkat yang kompatibel. Setelah ketiga faktor terpenuhi, dashboard dapat dibuka.
@@ -66,7 +66,7 @@ python -m compileall -q crypto_core ui passkey_runtime main.py integration_auth.
 python -m unittest discover -s tests -v
 ```
 
-Pemeriksaan syntax dapat berjalan lintas platform, tetapi GUI dan autentikasi Windows **belum dapat divalidasi tanpa lingkungan Windows dan perangkat terkait**. Tes otomatis yang disertakan hanya memeriksa beberapa fungsi kriptografi teks, bukan audit keamanan seluruh proyek.
+Tes otomatis yang disertakan hanya memeriksa beberapa fungsi kriptografi teks.
 
 ## Struktur repository
 
@@ -86,18 +86,15 @@ artefak-ijazah-secure-document-system/
 └── requirements.txt        # Dependensi Python
 ```
 
-Lihat [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) untuk alur komponen dan batasan desain. Panduan publikasi tersedia di [`docs/PANDUAN_UPLOAD_GITHUB.md`](docs/PANDUAN_UPLOAD_GITHUB.md).
+Lihat [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) untuk alur komponen dan batasan desain.
 
 ## Privasi dan keamanan data
 
 - **Jangan commit** `Hasil/`, dokumen ijazah asli, transkrip, file terenkripsi pribadi, database, token USB, kredensial autentikasi, kunci DPAPI, atau log sensitif.
 - Folder `Hasil/` dibuat saat runtime dan sengaja tidak disertakan dalam repository ini.
-- `.gitignore` membantu mencegah kesalahan, **tetapi tidak menggantikan pemeriksaan sebelum commit**; file yang pernah terlacak Git tetap perlu ditangani terpisah.
-- Gunakan dokumen sintetis saat membuat demonstrasi baru. Screenshot di sini telah dikurasi agar tidak menyertakan pratinjau ijazah asli.
-- Jangan menyimpulkan aplikasi aman untuk penggunaan institusi hanya dari algoritma yang digunakan. Lihat [`SECURITY.md`](SECURITY.md).
+- Gunakan dokumen sintetis saat membuat demonstrasi baru.
+- Lihat [`SECURITY.md`](SECURITY.md) untuk rincian kebijakan dan batasan keamanan proyek.
 
-## Pengembangan dan penggunaan
+## Lisensi
 
-Aplikasi dibuat sebagai proyek pembelajaran/portofolio. Kode aplikasi asli dipertahankan dalam paket ini; perubahan terkait publikasi hanya pada dokumentasi, pengujian dasar, dan langkah penyediaan font. Belum tersedia installer `.exe` atau rilis terverifikasi.
-
-**Lisensi:** belum ditentukan untuk kode aplikasi. Kehadiran source code di GitHub **tidak otomatis memberikan izin penggunaan ulang atau distribusi**. Lisensi font pihak ketiga tersedia di `assets/fonts/OFL.txt`.
+Lisensi untuk kode aplikasi belum ditentukan. Kehadiran *source code* di GitHub **tidak otomatis memberikan izin penggunaan ulang atau distribusi**. Lisensi font pihak ketiga tersedia di `assets/fonts/OFL.txt`.
